@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Витюшка и Элина — История любви</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #4a2c3a;
+            background: #fff5f8;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(196, 69, 105, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Герой-секция */
+        .hero {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "❤";
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.08;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            font-style: italic;
+        }
+
+        .hero .names {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+            position: relative;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: white;
+            color: #c44569;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Секции */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #c44569;
+            font-style: italic;
+            position: relative;
+        }
+
+        h2::after {
+            content: "❤";
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+            opacity: 0.6;
+        }
+
+        /* Цитаты */
+        .quotes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quote-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(196, 69, 105, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border-left: 5px solid #ff6b9d;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(196, 69, 105, 0.2);
+        }
+
+        .quote-card::before {
+            content: "«";
+            position: absolute;
+            font-size: 4rem;
+            color: #ff6b9d;
+            opacity: 0.25;
+            top: -10px;
+            left: 10px;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-weight: bold;
+            color: #c44569;
+            font-size: 1rem;
+        }
+
+        /* Советы */
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(196, 69, 105, 0.12);
+            transition: transform 0.3s;
+            border-top: 5px solid #ff6b9d;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .tip-card h3 {
+            color: #c44569;
+            margin-bottom: 0.8rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .tip-card p {
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Секция с признанием */
+        .confession {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 20px;
+            margin: 2rem auto;
+            max-width: 1100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confession::before {
+            content: "❤ ❤ ❤";
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.06;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .confession h2 {
+            color: white;
+            position: relative;
+        }
+
+        .confession h2::after {
+            color: white;
+        }
+
+        .confession p {
+            font-size: 1.3rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Подвал */
+        footer {
+            background: #4a2c3a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-style: italic;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .names {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Витюшка ❤ Элина</div>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#quotes">Цитаты</a></li>
+                <li><a href="#tips">Советы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>История большой любви</h1>
+        <div class="names">Витюшка и Элина</div>
+        <p>Две души, которые нашли друг друга среди миллионов. Их любовь — это история, которую хочется рассказывать снова и снова.</p>
+        <a href="#quotes" class="btn">Читать цитаты</a>
+    </section>
+
+    <section id="quotes">
+        <h2>Цитаты о любви</h2>
+        <div class="quotes">
+            <div class="quote-card">
+                <p class="quote-text">Любовь — это когда ты смотришь на человека и понимаешь: вот оно, моё счастье.</p>
+                <p class="quote-author">— Витюшка</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">С тобой даже самый обычный день становится особенным.</p>
+                <p class="quote-author">— Элина</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">Я не искал идеала — я нашёл тебя.</p>
+                <p class="quote-author">— Витюшка</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">Ты — моя вселенная, в которой я хочу жить вечно.</p>
+                <p class="quote-author">— Элина</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">Настоящая любовь — это не громкие слова, а тихие поступки каждый день.</p>
+                <p class="quote-author">— Витюшка и Элина</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">Вместе мы — сила, которой не страшны никакие расстояния и преграды.</p>
+                <p class="quote-author">— Витюшка и Элина</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <h2>Советы для крепкой любви</h2>
+        <div class="tips">
+            <div class="tip-card">
+                <div class="tip-icon">💬</div>
+                <h3>Говорите друг с другом</h3>
+                <p>Не бойтесь обсуждать чувства. Честный разговор — основа доверия.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🎁</div>
+                <h3>Радуйте мелочами</h3>
+                <p>Неожиданный сюрприз или записка с тёплыми словами творят чудеса.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🤝</div>
+                <h3>Поддерживайте в трудный час</h3>
+                <p>Быть рядом в момент слабости — важнее, чем на празднике.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">⏳</div>
+                <h3>Цените время вместе</h3>
+                <p>Проводите время друг с другом без телефонов и лишних дел.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🌱</div>
+                <h3>Развивайтесь вместе</h3>
+                <p>Общие цели и мечты сближают и делают любовь крепче.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🙏</div>
+                <h3>Умейте прощать</h3>
+                <p>Никто не идеален. Прощение — это не слабость, а сила любви.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="confession">
+        <h2>Признание</h2>
+        <p>Витюшка и Элина — это не просто два имени. Это история про то, как два сердца бьются в унисон и как любовь делает нас лучше. Их путь только начинается, но он уже полон тепла, света и настоящих чувств.</p>
+    </div>
+
+    <footer>
+        <p>© 2024 Витюшка и Элина. Любовь навсегда ❤</p>
+    </footer>
+</body>
+</html>
